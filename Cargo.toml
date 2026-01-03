@@ -1,0 +1,39 @@
+[package]
+name = "YOUR_PROJECT_NAME"
+version = "0.1.0"
+authors = [ "YOUR_NAME" ]
+edition = "2024"
+license = "MIT OR Apache-2.0"
+
+[[bin]]
+name = "YOUR_PROJECT_NAME"
+test = false
+bench = false
+
+[dependencies]
+panic-halt = "1.0.0"
+ufmt = "0.2.0"
+nb = "1.1.0"
+embedded-hal = "1.0"
+
+# Uncomment if you are using an AVR-MCU.
+# [dependencies.arduino-hal]
+# git = "https://github.com/rahix/avr-hal"
+# rev = "ff4909c00ceee76d60f8bd7cc95bc0f3e2ab673f"
+# features = [ "FEATURE_FOR_YOUR_MCU" ]
+
+[profile.dev]
+panic = "abort"
+lto = true
+# You might choose another optimization level for MCUs 
+# which aren't limited by their flash-size.
+opt-level = "s"
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+debug = true
+lto = true
+# You might choose another optimization level for MCUs 
+# which aren't limited by their flash-size.
+opt-level = "s"
